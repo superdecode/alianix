@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALIANIX · Inteligencia que fluye</title>
+
+  <!-- OG / Social -->
+  <meta property="og:title" content="ALIANIX · Automatización de procesos con IA" />
+  <meta property="og:description" content="Lo que no automatizas, lo pagas dos veces. Diagnóstico gratuito — 30 minutos." />
+  <meta property="og:image" content="assets/images/og/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/icons/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<!-- ─────────────────── NAVBAR ─────────────────── -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">ALIANIX <span>·</span></a>
+    <ul class="nav-links">
+      <li><a href="#proceso">Servicios</a></li>
+      <li><a href="#industrias">Industrias</a></li>
+      <li><a href="#comparativa">Comparativa</a></li>
+      <li><a href="#cta-final">Contacto</a></li>
+    </ul>
+    <a href="#" class="btn-lime nav-cta" onclick="openModal(); return false;">Diagnóstico gratuito</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#proceso" onclick="toggleMenu()">Servicios</a>
+    <a href="#industrias" onclick="toggleMenu()">Industrias</a>
+    <a href="#comparativa" onclick="toggleMenu()">Comparativa</a>
+    <a href="#cta-final" onclick="toggleMenu()">Contacto</a>
+    <a href="#" class="btn-lime" onclick="openModal(); toggleMenu(); return false;">Diagnóstico gratuito</a>
+  </div>
+</nav>
+
+<!-- ─────────────────── HERO ─────────────────── -->
+<section id="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-content">
+      <p class="eyebrow fade-up">阿联智 · Automatización de procesos con IA</p>
+      <h1 class="hero-title fade-up">
+        Lo que no automatizas,
+        <span class="lime-line">lo pagas dos veces.</span>
+      </h1>
+      <p class="hero-sub fade-up">
+        Cada tarea que tu equipo repite a mano tiene un costo invisible — en tiempo, errores y oportunidades perdidas. Ordenamos tus procesos, los automatizamos con las herramientas correctas y dejamos a tu equipo operando solo. <em class="italic-accent">Sin dependencia de consultores.</em>
+      </p>
+      <div class="hero-ctas fade-up">
+        <a href="#" class="btn-lime btn-lime-lg" onclick="openModal(); return false;">
+          Diagnóstico gratuito — 30 min
+        </a>
+        <a href="#proceso" class="btn-ghost">Ver cómo funciona →</a>
+      </div>
+      <div class="hero-stats fade-up">
+        <span class="stat-item">Ecommerce · Logística · Franquicias</span>
+        <span class="stat-item">México · LATAM · China</span>
+        <span class="stat-item">Sin costo inicial</span>
+      </div>
+    </div>
+    <!-- Animated tech canvas -->
+    <div class="hero-canvas-wrap">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── TOOLS BAND ─────────────────── -->
+<section id="tools">
+  <p class="tools-label fade-up">Construimos con las mejores herramientas del mercado</p>
+  <div class="marquee-track">
+    <div class="marquee-inner">
+      <span class="tool-logo">n8n</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Airtable</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Supabase</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Make</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">OpenAI</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Claude</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">WhatsApp API</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Vercel</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">GitHub</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Notion</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Odoo</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">WooCommerce</span><span class="tool-dot">◆</span>
+      <!-- duplicate for seamless loop -->
+      <span class="tool-logo">n8n</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Airtable</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Supabase</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Make</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">OpenAI</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Claude</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">WhatsApp API</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Vercel</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">GitHub</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Notion</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Odoo</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">WooCommerce</span><span class="tool-dot">◆</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── PROBLEMA ─────────────────── -->
+<section id="problema">
+  <div class="container">
+    <div class="prob-header">
+      <p class="section-eyebrow fade-up">El problema</p>
+      <h2 class="section-title fade-up">
+        Tu equipo trabaja duro.<br><span style="color:var(--lime);">Pero parte de ese esfuerzo se va en vano.</span>
+      </h2>
+      <p class="prob-hook fade-up">Cada empresa tiene procesos que consumen tiempo, generan errores y frenan el crecimiento — sin que nadie lo note hasta que el daño ya está hecho.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="prob-card fade-up">
+        <span class="prob-num">01</span>
+        <span class="prob-step-label">01</span>
+        <p class="prob-title">"Cada quien lleva su propio registro"</p>
+        <p class="prob-desc">Inventario en una hoja, ventas por WhatsApp, reportes en el correo del jefe. Cuando alguien necesita un número, nadie sabe cuál es el bueno — <em class="italic-muted">y todos tienen razón desde su trinchera.</em></p>
+      </div>
+      <div class="prob-card fade-up">
+        <span class="prob-num">02</span>
+        <span class="prob-step-label">02</span>
+        <p class="prob-title">"Si no está X, no sabemos cómo se hace"</p>
+        <p class="prob-desc">Hay procesos que viven en la cabeza de una sola persona. Si falta, todo para. Si se va, se lleva el proceso con ella. <em class="italic-muted">Eso no es una empresa — es una dependencia.</em></p>
+      </div>
+      <div class="prob-card fade-up">
+        <span class="prob-num">03</span>
+        <span class="prob-step-label">03</span>
+        <p class="prob-title">"Cuando llega el reporte, ya es tarde"</p>
+        <p class="prob-desc">Cerrar el mes, cuadrar cajas, consolidar ventas — todo tarda días. Para cuando tienes el número real, la semana ya pasó y la decisión se tomó por intuición. <em class="italic-muted">O peor: no se tomó.</em></p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:56px;" class="fade-up">
+      <p style="font-family:var(--font-b); font-size:15px; color:var(--muted); margin-bottom:20px;">
+        <em style="font-style:italic;">¿Alguno suena familiar?</em> El diagnóstico es gratuito — en 30 minutos te decimos exactamente qué está pasando y por dónde empezar.
+      </p>
+      <a href="#" class="btn-lime" onclick="openModal(); return false;">Agenda tu diagnóstico — sin costo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── SERVICIOS ─────────────────── -->
+<section id="proceso">
+  <div class="container">
+    <div class="proceso-header">
+      <span class="section-eyebrow fade-up" style="color:#2A7A52;">Servicios</span>
+      <h2 class="section-title dark fade-up">Automatizamos tus procesos.<br>Tu equipo se queda con la capacidad.</h2>
+      <p class="section-sub dark fade-up" style="max-width:600px; margin-left:auto; margin-right:auto;">Empieza gratis. Avanza cuando estés listo. Cada paso tiene un entregable claro y un valor medible.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- CARD 1 — DIAGNÓSTICO GRATUITO -->
+      <div class="pc fade-up">
+        <span class="pc-badge">Empieza aquí</span>
+        <p class="pc-name">Diagnóstico Gratuito</p>
+        <div class="pc-price">
+          <p class="pc-amount">$0 <span class="gratis-pill">Gratis</span></p>
+          <p class="pc-period">30 minutos · Llamada</p>
+        </div>
+        <p class="pc-desc">Platicamos 30 minutos. Identificamos tus principales fricciones y te enviamos un reporte con herramientas que podrías usar hoy — sin compromiso ni letra pequeña.</p>
+        <ul class="pc-features">
+          <li>Análisis inicial de tu operación</li>
+          <li>Herramientas gratuitas o de bajo costo que ya existen</li>
+          <li>Reporte por escrito en menos de 24h</li>
+          <li>Sin tarjeta. Sin contrato.</li>
+        </ul>
+        <a href="#" class="pc-cta" onclick="openModal(); return false;">Agendar llamada — gratis →</a>
+      </div>
+
+      <!-- CARD 2 — DIAGNÓSTICO ESTRATÉGICO -->
+      <div class="pc fade-up">
+        <span class="pc-badge">Claridad total</span>
+        <p class="pc-name">Diagnóstico Estratégico</p>
+        <div class="pc-price">
+          <p class="pc-amount">$15,000</p>
+          <p class="pc-period">MXN · Pago único</p>
+        </div>
+        <p class="pc-desc">Sesiones presenciales y/o virtuales para mapear tu operación a fondo. Te entregamos un plan ejecutable con ROI estimado, stack técnico y un plan de 7 días para empezar esta semana.</p>
+        <ul class="pc-features">
+          <li>Cuestionario previo · sin perder tu tiempo</li>
+          <li>Sesión 1-a-1 de 45+ min en procesos reales</li>
+          <li>Matriz Impacto vs. Esfuerzo completa</li>
+          <li>Quick wins delegables a IA hoy</li>
+          <li>Plan de 7 días con pasos concretos</li>
+          <li>ROI estimado en horas y pesos/semana</li>
+        </ul>
+        <a href="#" class="pc-cta" onclick="openModal(); return false;">Quiero el diagnóstico →</a>
+      </div>
+
+      <!-- CARD 3 — AUTONOMÍA ESTRATÉGICA (featured / main sell) -->
+      <div class="pc featured fade-up">
+        <span class="pc-badge">Recomendado</span>
+        <p class="pc-name">Autonomía Estratégica</p>
+        <p class="pc-desc">Tu líder de automatización trabajando junto a tu equipo durante 3 a 6 meses. Implementamos, capacitamos y nos vamos cuando ya no nos necesitan — que es el objetivo desde el día uno.</p>
+        <ul class="pc-features">
+          <li>Implementación real, no solo recomendaciones</li>
+          <li>Tu equipo aprende haciendo — no en cursos</li>
+          <li>Automatizaciones activas desde la semana 1</li>
+          <li>Revisiones semanales de avance y métricas</li>
+          <li>Documentación de todos los procesos</li>
+          <li>Al terminar, operan solos. Sin dependencia.</li>
+        </ul>
+        <a href="#" class="pc-cta" onclick="openModal(); return false;">Cotizar →</a>
+      </div>
+
+      <!-- CARD 4 — SOLUCIÓN A LA MEDIDA (anchor) -->
+      <div class="pc anchor fade-up">
+        <span class="pc-badge">Proyecto completo</span>
+        <p class="pc-name">Solución a la Medida</p>
+        <p class="pc-desc">Sistema robusto construido desde cero para resolver un problema operativo específico — WMS, plataforma de control, sistema de inventario, integración compleja. Entregado. Sin mensualidad.</p>
+        <ul class="pc-features">
+          <li>Alcance y entregables definidos desde el inicio</li>
+          <li>Sistema propio — no dependes de nosotros</li>
+          <li>Documentación técnica y capacitación incluidas</li>
+          <li>Soporte post-entrega disponible</li>
+        </ul>
+        <a href="#" class="pc-cta" onclick="openModal(); return false;">Cotizar →</a>
+      </div>
+
+    </div><!-- end pricing-grid -->
+
+    <p style="text-align:center; margin-top:36px; font-family:var(--font-b); font-size:13px; color:#8AC4AE;" class="fade-up">
+      <em>¿No sabes por dónde empezar?</em> El diagnóstico es gratuito — empieza ahí.
+    </p>
+  </div>
+</section>
+
+<!-- ─────────────────── INDUSTRIAS ─────────────────── -->
+<section id="industrias">
+  <div class="container">
+    <p class="section-eyebrow fade-up" style="color:#2A7A52;">Industrias</p>
+    <h2 class="section-title dark fade-up">Industrias donde ya hemos resuelto esto.</h2>
+    <p class="section-sub dark fade-up" style="margin-bottom:0;">No llegamos a aprender — llegamos con experiencia operativa real en cada uno de estos sectores.</p>
+    <div class="industries-grid">
+
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🛒</div>
+        <p class="industry-name">Ecommerce &amp; Dropshipping</p>
+        <p class="industry-desc">Pedidos que se pierden, guías sin rastrear, inventario desactualizado. Resolvemos la falta de visibilidad entre lo que entra, lo que sale y quién es responsable de cada paso.</p>
+      </div>
+
+      <div class="industry-card fade-up">
+        <div class="industry-icon">📦</div>
+        <p class="industry-name">Logística &amp; Almacenamiento</p>
+        <p class="industry-desc">Operaciones donde nadie sabe exactamente qué pasa ni quién hizo qué. Implementamos trazabilidad real: cada movimiento registrado, cada responsable identificado, sin papeles ni capturas manuales.</p>
+      </div>
+
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🏪</div>
+        <p class="industry-name">Retail &amp; Puntos de Venta</p>
+        <p class="industry-desc">Cierres de caja que toman horas, ventas sin registro en tiempo real y arqueos que nunca cuadran a la primera. Automatizamos el flujo de ventas para que el día cierre solo — y correcto.</p>
+      </div>
+
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🍽️</div>
+        <p class="industry-name">Franquicias &amp; Alimentos</p>
+        <p class="industry-desc">Cada sede opera diferente, el inventario de insumos se maneja a ojo y el corporativo no tiene visibilidad real. Estandarizamos procesos para que todas las unidades operen igual — sin importar quién esté.</p>
+      </div>
+
+      <div class="industry-card fade-up">
+        <div class="industry-icon">📊</div>
+        <p class="industry-name">Finanzas, HR &amp; Administración</p>
+        <p class="industry-desc">Asistencias en papel, reportes que se hacen el lunes para la semana pasada, conciliaciones que se pierden en correos. Transformamos esas tareas en procesos automáticos que no dependen de que alguien se acuerde.</p>
+      </div>
+
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🌏</div>
+        <p class="industry-name">Operaciones China–México</p>
+        <p class="industry-desc">Datos en dos idiomas, sistemas que no se hablan y equipos grandes sin estructura digital. Conectamos la información, controlamos recepciones, inventarios y personal — sin importar el idioma ni la zona horaria.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── CASOS ─────────────────── -->
+<section id="casos">
+  <div class="container">
+    <p class="section-eyebrow fade-up">Casos de uso</p>
+    <h2 class="section-title fade-up">Procesos que ya hemos automatizado.</h2>
+    <div class="casos-grid">
+      <div class="caso-card fade-up">
+        <span class="caso-badge">Franquicias</span>
+        <p class="caso-problem">Franquicia de alimentos multi-sede con pedidos, control de recetas, costeo y conciliación de caja desconectados entre puntos de venta.</p>
+        <div class="caso-tools">
+          <span class="tool-tag">n8n</span>
+          <span class="tool-tag">Supabase</span>
+          <span class="tool-tag">WhatsApp API</span>
+        </div>
+        <p class="caso-result">−10 hrs/semana en operación manual<span>Consolidación automática entre todos los puntos de venta.</span></p>
+      </div>
+      <div class="caso-card fade-up">
+        <span class="caso-badge">Logística Ecommerce</span>
+        <p class="caso-problem">Operación sin control individual: surtido sin registro, guías capturadas a mano y sin forma de saber quién era responsable de cada paquete ni a qué paquetería iba cada uno.</p>
+        <div class="caso-tools">
+          <span class="tool-tag">Supabase</span>
+          <span class="tool-tag">Airtable</span>
+          <span class="tool-tag">n8n</span>
+        </div>
+        <p class="caso-result">Control de productividad por operador<span>Escaneo, asignación de tareas y trazabilidad completa desde surtido hasta entrega.</span></p>
+      </div>
+      <div class="caso-card fade-up">
+        <span class="caso-badge">Operación China–México</span>
+        <p class="caso-problem">Más de 50 personas sin sistema: recepciones de contenedores en papel, inventarios sin rastreo de responsable, despachos sin validación y control de asistencias manual.</p>
+        <div class="caso-tools">
+          <span class="tool-tag">Airtable</span>
+          <span class="tool-tag">Make</span>
+          <span class="tool-tag">Supabase</span>
+        </div>
+        <p class="caso-result">Control de operación para +50 personas<span>Validación de despacho, inventario con escaneo, rastreo de faltantes y asistencias integradas.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── COMPARATIVA ─────────────────── -->
+<section id="comparativa">
+  <div class="container">
+    <div class="comp-header">
+      <p class="section-eyebrow fade-up">Comparativa</p>
+      <h2 class="section-title fade-up">¿Por qué no una consultoría tradicional<br>o un desarrollador interno?</h2>
+    </div>
+    <div class="comp-table-wrap fade-up">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="text-align:left; color:var(--muted); font-weight:400; font-size:13px;"></th>
+            <th class="th-other">Consultoría tradicional</th>
+            <th class="th-other">Desarrollador interno</th>
+            <th class="th-alianix">ALIANIX</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tiempo de arranque</td>
+            <td>4–8 semanas</td>
+            <td>2–4 meses (reclutamiento)</td>
+            <td class="td-alianix"><span class="check">✓</span> Primera semana</td>
+          </tr>
+          <tr>
+            <td>Costo de entrada</td>
+            <td>$50K–200K MXN</td>
+            <td>$35K–80K MXN + prestaciones</td>
+            <td class="td-alianix"><span class="check">✓</span> Gratis (diagnóstico)</td>
+          </tr>
+          <tr>
+            <td>Tu equipo aprende a operar solo</td>
+            <td class="cross">✕</td>
+            <td>Parcialmente</td>
+            <td class="td-alianix"><span class="check">✓</span> Siempre</td>
+          </tr>
+          <tr>
+            <td>Resultados en los primeros 30 días</td>
+            <td class="cross">✕</td>
+            <td class="cross">✕</td>
+            <td class="td-alianix"><span class="check">✓</span> Garantizado</td>
+          </tr>
+          <tr>
+            <td>Trilingüe ES · EN · 中文</td>
+            <td class="cross">✕</td>
+            <td class="cross">✕</td>
+            <td class="td-alianix"><span class="check">✓</span> Siempre</td>
+          </tr>
+          <tr>
+            <td>Enfoque en negocio, no solo tecnología</td>
+            <td>A veces</td>
+            <td class="cross">✕</td>
+            <td class="td-alianix"><span class="check">✓</span> Siempre</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td><td></td><td></td>
+            <td class="td-alianix-bot" style="padding:12px 28px; text-align:center;">
+              <a href="#" class="btn-lime" style="font-size:13px; padding:8px 18px;" onclick="openModal(); return false;">Empezar gratis →</a>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── IDIOMAS ─────────────────── -->
+<section id="idiomas">
+  <div class="container">
+    <p class="mandarin-big fade-up">我们懂您的业务。</p>
+    <div class="idiomas-langs fade-up">
+      <span class="lang-pill">Español</span>
+      <span class="lang-pill">English</span>
+      <span class="lang-pill">中文</span>
+    </div>
+    <p class="idiomas-sub fade-up">Hablamos en el idioma que necesites — sin intermediarios, sin malentendidos.</p>
+    <a href="#" class="btn-ghost fade-up" onclick="openModal(); return false;">Agendar llamada → ES · EN · 中文</a>
+  </div>
+</section>
+
+<!-- ─────────────────── CTA FINAL ─────────────────── -->
+<section id="cta-final">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <h2 class="cta-title fade-up">¿Cuántas horas pierde<br>tu equipo esta semana?</h2>
+    <p class="cta-sub fade-up">El diagnóstico es gratuito. La claridad, inmediata.</p>
+    <a href="#" class="btn-lime-xl fade-up" onclick="openModal(); return false;">
+      Quiero mi diagnóstico — es gratis
+    </a>
+    <p class="cta-meta fade-up">Sin tarjeta · 30 minutos · ES · EN · 中文 · Sin compromiso</p>
+  </div>
+</section>
+
+<!-- ─────────────────── FOOTER ─────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">ALIANIX <span>阿联智</span></p>
+        <p class="footer-tagline">Inteligencia que fluye · Aligned Intelligence</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+          <a href="#" class="social-link" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#proceso">Servicios</a></li>
+          <li><a href="#industrias">Industrias</a></li>
+          <li><a href="#comparativa">Comparativa</a></li>
+          <li><a href="#casos">Casos de uso</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:hola@alianix.com">hola@alianix.com</a></li>
+          <li><a href="#" onclick="openModal(); return false;">Diagnóstico Gratuito</a></li>
+          <li><a href="#idiomas">Llamada en 中文</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 ALIANIX · México · Inteligencia que fluye.</p>
+      <p class="footer-copy">阿联智 · Aligned Intelligence</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────────────── MODAL FORM ─────────────────── -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="form-content">
+      <p class="modal-title">Diagnóstico Gratuito</p>
+      <p class="modal-sub">100% gratis · 30 minutos · Te decimos exactamente dónde está la fuga</p>
+      <form id="diag-form" action="mailto:hola@alianix.com" method="POST" enctype="text/plain" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="f-name">Nombre completo</label>
+          <input type="text" id="f-name" name="nombre" placeholder="Tu nombre" required />
+        </div>
+        <div class="form-group">
+          <label for="f-company">Empresa</label>
+          <input type="text" id="f-company" name="empresa" placeholder="Nombre de tu empresa" required />
+        </div>
+        <div class="form-group">
+          <label for="f-sector">Sector</label>
+          <select id="f-sector" name="sector" required>
+            <option value="" disabled selected>Selecciona tu sector</option>
+            <option>Ecommerce &amp; WMS / Dropshipping</option>
+            <option>Logística &amp; Almacenamiento</option>
+            <option>Retail &amp; Puntos de Venta</option>
+            <option>Franquicias &amp; Alimentos</option>
+            <option>Finanzas, HR &amp; Administración</option>
+            <option>Operaciones China–México</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-email">Correo electrónico</label>
+          <input type="email" id="f-email" name="email" placeholder="tu@empresa.com" required />
+        </div>
+        <div class="form-group">
+          <label for="f-wa">WhatsApp</label>
+          <input type="tel" id="f-wa" name="whatsapp" placeholder="+52 55 1234 5678" />
+        </div>
+        <button type="submit" class="form-submit">Quiero mi diagnóstico gratuito →</button>
+      </form>
+    </div>
+    <div class="form-success" id="form-success">
+      <p style="font-size:48px; margin-bottom:16px;">✓</p>
+      <h3>¡Listo! Nos vemos pronto.</h3>
+      <p>Recibirás un mensaje de confirmación en menos de 24 horas. Podemos agendar en Español, English o 中文.</p>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="assets/js/main.js"></script>
+</body>
+</html>

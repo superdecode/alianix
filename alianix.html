@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALIANIX · Inteligencia que fluye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #001F1A;
+      --bg2:      #01332A;
+      --lime:     #BDFE00;
+      --lime2:    #D4FF4D;
+      --white:    #FFFFFF;
+      --text:     #F0F4F5;
+      --muted:    #8A9BA3;
+      --font-d:   'Syne', sans-serif;
+      --font-b:   'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-b);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── UTILS ── */
+    .container { width: min(1200px, 92vw); margin: 0 auto; }
+    .lime { color: var(--lime); }
+
+    /* ── FADE-UP ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up:nth-child(2) { transition-delay: .1s; }
+    .fade-up:nth-child(3) { transition-delay: .2s; }
+    .fade-up:nth-child(4) { transition-delay: .3s; }
+    .fade-up:nth-child(5) { transition-delay: .4s; }
+    .fade-up:nth-child(6) { transition-delay: .5s; }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 20px 0;
+      transition: background .3s, backdrop-filter .3s;
+    }
+    #navbar.scrolled {
+      background: rgba(0,31,26,.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-d); font-weight: 800; font-size: 22px;
+      color: var(--white); text-decoration: none; letter-spacing: -.5px;
+    }
+    .nav-logo span { color: var(--lime); }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-b); font-size: 14px; font-weight: 400;
+      color: var(--muted); text-decoration: none;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .btn-lime {
+      display: inline-block;
+      background: var(--lime);
+      color: #000; font-family: var(--font-d); font-weight: 600; font-size: 14px;
+      padding: 10px 22px; border-radius: 6px; text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background .25s, transform .2s;
+    }
+    .btn-lime:hover { background: var(--lime2); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-block;
+      background: transparent; color: var(--text);
+      font-family: var(--font-d); font-weight: 600; font-size: 14px;
+      padding: 10px 22px; border-radius: 6px; text-decoration: none;
+      border: 1px solid rgba(255,255,255,.2);
+      transition: border-color .25s, color .25s;
+    }
+    .btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px; background: var(--white);
+      transition: .3s;
+    }
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 16px;
+      background: rgba(0,31,26,.97); padding: 24px 20px;
+      position: absolute; top: 100%; left: 0; right: 0;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text); text-decoration: none; font-size: 16px; font-weight: 400;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding: 140px 0 100px;
+    }
+    .hero-grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+    .hero-glow {
+      position: absolute; top: -120px; right: -120px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(189,254,0,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; max-width: 720px; }
+    .eyebrow {
+      font-family: var(--font-b); font-weight: 400; font-size: 13px;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before {
+      content: ''; display: block; width: 28px; height: 1px;
+      background: var(--lime); flex-shrink: 0;
+    }
+    h1.hero-title {
+      font-family: var(--font-d); font-weight: 700;
+      font-size: clamp(44px, 7.5vw, 82px);
+      line-height: 1.08; color: var(--white);
+      margin-bottom: 28px; letter-spacing: -.5px;
+    }
+    h1.hero-title .lime-line { color: var(--lime); display: block; }
+    .hero-sub {
+      font-family: var(--font-b); font-weight: 300; font-size: clamp(16px,2vw,19px);
+      line-height: 1.65; color: var(--muted); max-width: 520px; margin-bottom: 40px;
+    }
+    .hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn-lime-lg {
+      font-size: 16px; padding: 16px 32px; border-radius: 8px;
+      box-shadow: 0 0 0 0 rgba(189,254,0,.4);
+      animation: pulse-lime 2.8s infinite;
+    }
+    @keyframes pulse-lime {
+      0%,100% { box-shadow: 0 0 0 0 rgba(189,254,0,.35); }
+      50%      { box-shadow: 0 0 0 14px rgba(189,254,0,0); }
+    }
+    .hero-stats {
+      display: flex; gap: 24px; flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,.08); padding-top: 28px;
+    }
+    .stat-item {
+      font-family: var(--font-b); font-weight: 400; font-size: 12px;
+      color: var(--muted); letter-spacing: .06em;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .stat-item::before { content: '·'; color: var(--lime); font-size: 18px; line-height: 1; }
+    .stat-item:first-child::before { display: none; }
+
+    /* ── SECTION LABELS ── */
+    .section-eyebrow {
+      font-family: var(--font-b); font-size: 12px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--lime); margin-bottom: 14px;
+    }
+    h2.section-title {
+      font-family: var(--font-d); font-weight: 700;
+      font-size: clamp(32px, 4.5vw, 52px); line-height: 1.1;
+      letter-spacing: -1px; color: var(--white);
+    }
+    h2.section-title.dark { color: #0D1F1C; }
+    .section-sub {
+      font-family: var(--font-b); font-weight: 300; font-size: 17px;
+      color: var(--muted); max-width: 540px; line-height: 1.65;
+      margin-top: 14px;
+    }
+    .section-sub.dark { color: #4A6560; }
+
+    /* ── TOOLS BAND ── */
+    #tools { background: var(--bg2); padding: 52px 0; overflow: hidden; }
+    .tools-label {
+      text-align: center; font-family: var(--font-b); font-size: 13px;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 32px;
+    }
+    .marquee-track {
+      display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+    .marquee-inner {
+      display: flex; gap: 52px; align-items: center;
+      animation: marquee 22s linear infinite; white-space: nowrap;
+      flex-shrink: 0; padding-right: 52px;
+    }
+    .marquee-track:hover .marquee-inner { animation-play-state: paused; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .tool-logo {
+      font-family: var(--font-d); font-weight: 600; font-size: 15px;
+      color: rgba(255,255,255,.5); letter-spacing: .03em; flex-shrink: 0;
+      transition: color .25s;
+    }
+    .tool-logo:hover { color: rgba(255,255,255,1); }
+    .tool-dot { color: var(--lime); opacity: .4; font-size: 8px; }
+
+    /* ── PROBLEMA ── */
+    #problema { background: var(--bg); padding: 100px 0; }
+    .prob-header { text-align: center; margin-bottom: 72px; }
+    .prob-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+    .prob-card {
+      background: var(--bg2); padding: 44px 36px;
+      border: 1px solid rgba(255,255,255,.04);
+      transition: border-color .3s, transform .3s;
+      position: relative; overflow: hidden;
+    }
+    .prob-card:hover { border-color: rgba(189,254,0,.3); transform: translateY(-4px); }
+    .prob-num {
+      font-family: var(--font-d); font-weight: 800; font-size: 80px;
+      color: var(--lime); opacity: .12; line-height: 1;
+      position: absolute; top: 20px; right: 28px;
+      pointer-events: none; user-select: none;
+    }
+    .prob-title {
+      font-family: var(--font-d); font-weight: 700; font-size: 18px;
+      color: var(--white); margin-bottom: 12px; margin-top: 8px;
+    }
+    .prob-desc {
+      font-family: var(--font-b); font-weight: 300; font-size: 15px;
+      color: var(--muted); line-height: 1.6;
+    }
+    .prob-step-label {
+      font-family: var(--font-b); font-size: 11px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--lime); margin-bottom: 6px;
+      display: block;
+    }
+
+    /* ── COMO FUNCIONA ── */
+    #proceso { background: #fff; padding: 100px 0; }
+    #proceso .section-title.dark { color: #0A1F1C; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 64px; }
+    .step-card {
+      background: #F6FAF9; border: 1px solid #D8E8E5; border-radius: 12px;
+      padding: 40px 32px; position: relative; overflow: hidden;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.08); }
+    .step-card.featured { border-color: var(--lime); background: #fff; }
+    .step-card.featured:hover { border-color: var(--lime2); }
+    .step-big-num {
+      font-family: var(--font-d); font-weight: 800; font-size: 72px;
+      color: var(--lime); opacity: .15; line-height: 1;
+      position: absolute; top: 16px; right: 24px;
+    }
+    .step-card.featured .step-big-num { opacity: .35; }
+    .step-badge {
+      display: inline-block; font-family: var(--font-b); font-size: 11px;
+      font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      background: rgba(189,254,0,.15); color: #2A5C3F; border-radius: 4px;
+      padding: 3px 8px; margin-bottom: 14px;
+    }
+    .step-card.featured .step-badge { background: var(--lime); color: #000; }
+    .step-title {
+      font-family: var(--font-d); font-weight: 700; font-size: 19px;
+      color: #0A1F1C; margin-bottom: 8px;
+    }
+    .step-price {
+      font-family: var(--font-d); font-weight: 600; font-size: 14px;
+      color: var(--lime); margin-bottom: 14px;
+      background: #0A1F1C; display: inline-block; padding: 2px 10px; border-radius: 4px;
+    }
+    .step-desc {
+      font-family: var(--font-b); font-weight: 300; font-size: 15px;
+      color: #4A6560; line-height: 1.6;
+    }
+
+    /* ── INDUSTRIAS ── */
+    #industrias { background: #fff; padding: 80px 0 100px; border-top: 1px solid #E8F0EE; }
+    #industrias .section-title.dark { color: #0A1F1C; }
+    .industries-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 56px; }
+    .industry-card {
+      background: #F6FAF9; border: 1px solid #D8E8E5; border-radius: 10px;
+      padding: 28px 24px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .industry-card:hover {
+      border-color: var(--lime); transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(0,0,0,.07);
+    }
+    .industry-icon {
+      width: 40px; height: 40px; background: rgba(189,254,0,.12);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .industry-name {
+      font-family: var(--font-d); font-weight: 600; font-size: 15px; color: #0A1F1C;
+    }
+    .industry-desc {
+      font-family: var(--font-b); font-weight: 300; font-size: 13px;
+      color: #4A6560; line-height: 1.55;
+    }
+
+    /* ── CASOS ── */
+    #casos { background: var(--bg2); padding: 100px 0; }
+    .casos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 56px; }
+    .caso-card {
+      background: rgba(0,31,26,.6); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px; padding: 32px 28px;
+      transition: border-color .3s, transform .3s;
+    }
+    .caso-card:hover { border-color: rgba(189,254,0,.3); transform: translateY(-4px); }
+    .caso-badge {
+      display: inline-block; background: var(--lime); color: #000;
+      font-family: var(--font-b); font-weight: 500; font-size: 11px;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 4px; margin-bottom: 18px;
+    }
+    .caso-problem {
+      font-family: var(--font-b); font-weight: 400; font-size: 15px;
+      color: var(--text); line-height: 1.6; margin-bottom: 20px;
+    }
+    .caso-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .tool-tag {
+      font-family: var(--font-b); font-size: 11px; font-weight: 400;
+      color: var(--muted); border: 1px solid rgba(255,255,255,.1);
+      padding: 2px 8px; border-radius: 4px;
+    }
+    .caso-result {
+      border-top: 1px solid rgba(255,255,255,.07); padding-top: 16px;
+      font-family: var(--font-d); font-weight: 600; font-size: 14px;
+      color: var(--lime);
+    }
+    .caso-result span { color: var(--muted); font-family: var(--font-b); font-weight: 300; font-size: 13px; display: block; margin-top: 2px; }
+
+    /* ── COMPARATIVA ── */
+    #comparativa { background: var(--bg); padding: 100px 0; }
+    .comp-header { text-align: center; margin-bottom: 64px; }
+    .comp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .comp-table {
+      width: 100%; border-collapse: collapse;
+      min-width: 600px;
+    }
+    .comp-table thead tr th {
+      font-family: var(--font-d); font-weight: 700; font-size: 15px;
+      padding: 20px 28px; text-align: center;
+    }
+    .comp-table thead .th-alianix {
+      background: var(--bg2); color: var(--lime);
+      border-radius: 8px 8px 0 0; border: 1px solid rgba(189,254,0,.2);
+      border-bottom: none;
+    }
+    .comp-table thead .th-other { color: var(--muted); }
+    .comp-table tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .comp-table tbody tr:last-child { border-bottom: none; }
+    .comp-table tbody td {
+      padding: 18px 28px; font-family: var(--font-b); font-size: 14px;
+      color: var(--muted); text-align: center;
+    }
+    .comp-table tbody td:first-child {
+      text-align: left; color: var(--text); font-weight: 400;
+    }
+    .comp-table tbody .td-alianix {
+      background: var(--bg2); color: var(--lime);
+      border-left: 1px solid rgba(189,254,0,.15);
+      border-right: 1px solid rgba(189,254,0,.15);
+      font-weight: 600;
+    }
+    .comp-table tfoot .td-alianix-bot {
+      background: var(--bg2);
+      border: 1px solid rgba(189,254,0,.2); border-top: none;
+      border-radius: 0 0 8px 8px;
+    }
+    .check { color: var(--lime); font-size: 16px; font-weight: 700; }
+    .cross { color: #3A5550; font-size: 16px; }
+
+    /* ── MANDARIN ── */
+    #mandarin { background: var(--bg2); padding: 80px 0; text-align: center; }
+    .mandarin-big {
+      font-family: var(--font-d); font-weight: 700;
+      font-size: clamp(28px, 5vw, 52px);
+      color: var(--white); margin-bottom: 14px; letter-spacing: -.5px;
+    }
+    .mandarin-sub {
+      font-family: var(--font-b); font-weight: 300; font-size: 16px;
+      color: var(--muted); margin-bottom: 36px;
+    }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      background: var(--bg); padding: 120px 0;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-glow {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 700px; height: 500px;
+      background: radial-gradient(ellipse, rgba(189,254,0,.055) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-title {
+      font-family: var(--font-d); font-weight: 800;
+      font-size: clamp(36px, 6vw, 68px);
+      color: var(--white); letter-spacing: -2px; line-height: 1.1;
+      position: relative; margin-bottom: 20px;
+    }
+    .cta-sub {
+      font-family: var(--font-b); font-weight: 300; font-size: 18px;
+      color: var(--muted); margin-bottom: 44px; position: relative;
+    }
+    .btn-lime-xl {
+      font-family: var(--font-d); font-weight: 700; font-size: 18px;
+      padding: 20px 44px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--lime), var(--lime2));
+      color: #000; border: none; cursor: pointer; text-decoration: none;
+      display: inline-block; position: relative;
+      animation: pulse-lime 2.8s infinite;
+      transition: transform .2s;
+    }
+    .btn-lime-xl:hover { transform: translateY(-2px); }
+    .cta-meta {
+      font-family: var(--font-b); font-size: 13px; color: var(--muted);
+      margin-top: 20px; letter-spacing: .06em; position: relative;
+    }
+
+    /* ── FORM MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.7); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--bg2); border: 1px solid rgba(189,254,0,.2);
+      border-radius: 16px; padding: 44px 40px;
+      width: min(520px, 92vw); position: relative;
+      max-height: 92vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 20px;
+      font-size: 22px; color: var(--muted); cursor: pointer;
+      background: none; border: none; font-family: var(--font-b);
+      transition: color .2s;
+    }
+    .modal-close:hover { color: var(--white); }
+    .modal-title {
+      font-family: var(--font-d); font-weight: 700; font-size: 24px;
+      color: var(--white); margin-bottom: 6px;
+    }
+    .modal-sub { font-family: var(--font-b); font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-family: var(--font-b); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .form-group input, .form-group select {
+      background: rgba(0,31,26,.6); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 6px; padding: 12px 14px;
+      font-family: var(--font-b); font-size: 15px; color: var(--text);
+      outline: none; transition: border-color .25s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--lime); }
+    .form-group select option { background: var(--bg2); }
+    .form-submit {
+      width: 100%; margin-top: 8px;
+      font-size: 16px; padding: 16px 24px;
+      cursor: pointer; font-family: var(--font-d); font-weight: 700;
+      background: var(--lime); color: #000; border: none; border-radius: 8px;
+      transition: background .25s, transform .2s;
+    }
+    .form-submit:hover { background: var(--lime2); transform: translateY(-1px); }
+    .form-success { display: none; text-align: center; padding: 20px 0; }
+    .form-success h3 { font-family: var(--font-d); font-size: 22px; color: var(--lime); margin-bottom: 8px; }
+    .form-success p { font-size: 15px; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg); border-top: 1px solid rgba(255,255,255,.06);
+      padding: 56px 0 32px;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 40px; flex-wrap: wrap; margin-bottom: 44px;
+    }
+    .footer-brand { max-width: 260px; }
+    .footer-logo {
+      font-family: var(--font-d); font-weight: 800; font-size: 20px;
+      color: var(--white); letter-spacing: -.5px; margin-bottom: 6px;
+    }
+    .footer-logo span { color: var(--lime); }
+    .footer-tagline { font-family: var(--font-b); font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .footer-socials { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.1);
+      border-radius: 6px; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: var(--muted); font-size: 15px;
+      transition: border-color .25s, color .25s;
+    }
+    .social-link:hover { border-color: var(--lime); color: var(--lime); }
+    .footer-nav ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-nav a {
+      font-family: var(--font-b); font-size: 14px; color: var(--muted);
+      text-decoration: none; transition: color .25s;
+    }
+    .footer-nav a:hover { color: var(--white); }
+    .footer-nav h4 { font-family: var(--font-d); font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 14px; letter-spacing: .05em; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.06); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-family: var(--font-b); font-size: 12px; color: var(--muted); }
+
+    /* ── ITALIC ACCENT ── */
+    .italic-accent {
+      font-family: var(--font-b); font-style: italic; font-weight: 300;
+      color: var(--lime); opacity: .85;
+    }
+    .italic-muted {
+      font-family: var(--font-b); font-style: italic; font-weight: 300;
+      color: var(--muted);
+    }
+    /* ── GRATIS BADGE ── */
+    .gratis-pill {
+      display: inline-block; background: rgba(189,254,0,.12);
+      border: 1px solid rgba(189,254,0,.25); color: var(--lime);
+      font-family: var(--font-b); font-size: 12px; font-weight: 500;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 20px; margin-left: 8px;
+      vertical-align: middle;
+    }
+    /* ── PROB HOOK ── */
+    .prob-hook {
+      font-family: var(--font-b); font-style: italic; font-weight: 300;
+      font-size: clamp(15px, 2vw, 18px); color: var(--muted);
+      max-width: 560px; margin: 16px auto 0; line-height: 1.65;
+    }
+    /* ── DECORATIVE LINE ── */
+    .lime-line-h {
+      display: block; width: 40px; height: 2px;
+      background: var(--lime); margin-bottom: 20px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .prob-grid, .steps-grid, .casos-grid { grid-template-columns: 1fr; }
+      .industries-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+      .hero-stats { flex-direction: column; gap: 10px; }
+      .footer-inner { flex-direction: column; }
+      .industries-grid { grid-template-columns: 1fr; }
+      .comp-table-wrap { overflow-x: auto; }
+      h1.hero-title { letter-spacing: 0; }
+    }
+    @media (max-width: 480px) {
+      .modal-box { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─────────────────── NAVBAR ─────────────────── -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">ALIANIX <span>·</span></a>
+    <ul class="nav-links">
+      <li><a href="#proceso">Servicios</a></li>
+      <li><a href="#industrias">Industrias</a></li>
+      <li><a href="#comparativa">Comparativa</a></li>
+      <li><a href="#cta-final">Contacto</a></li>
+    </ul>
+    <a href="#" class="btn-lime nav-cta" onclick="openModal(); return false;">Diagnóstico gratuito</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#proceso" onclick="toggleMenu()">Servicios</a>
+    <a href="#industrias" onclick="toggleMenu()">Industrias</a>
+    <a href="#comparativa" onclick="toggleMenu()">Comparativa</a>
+    <a href="#cta-final" onclick="toggleMenu()">Contacto</a>
+    <a href="#" class="btn-lime" onclick="openModal(); toggleMenu(); return false;">Diagnóstico gratuito</a>
+  </div>
+</nav>
+
+<!-- ─────────────────── HERO ─────────────────── -->
+<section id="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-content">
+      <p class="eyebrow fade-up">阿联智 · Automatización de procesos con IA</p>
+      <h1 class="hero-title fade-up">
+        Lo que no automatizas,
+        <span class="lime-line">lo pagas dos veces.</span>
+      </h1>
+      <p class="hero-sub fade-up">
+        Cada tarea que tu equipo repite a mano tiene un costo invisible — en tiempo, errores y oportunidades perdidas. Ordenamos tus procesos, los automatizamos con las herramientas correctas y dejamos a tu equipo operando solo. <em class="italic-accent">Sin dependencia de consultores.</em>
+      </p>
+      <div class="hero-ctas fade-up">
+        <a href="#" class="btn-lime btn-lime-lg" onclick="openModal(); return false;">
+          Diagnóstico gratuito — 20 min
+        </a>
+        <a href="#proceso" class="btn-ghost">Ver cómo funciona →</a>
+      </div>
+      <div class="hero-stats fade-up">
+        <span class="stat-item">Ecommerce · Logística · Franquicias</span>
+        <span class="stat-item">México · LATAM · China</span>
+        <span class="stat-item">Sin costo inicial</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── TOOLS BAND ─────────────────── -->
+<section id="tools">
+  <p class="tools-label fade-up">Construimos con las mejores herramientas del mercado</p>
+  <div class="marquee-track">
+    <div class="marquee-inner" id="marquee">
+      <span class="tool-logo">n8n</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Airtable</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Supabase</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Make</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">OpenAI</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Claude</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">WhatsApp API</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Vercel</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">GitHub</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Notion</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Odoo</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">WooCommerce</span><span class="tool-dot">◆</span>
+      <!-- duplicate for seamless loop -->
+      <span class="tool-logo">n8n</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Airtable</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Supabase</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Make</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">OpenAI</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Claude</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">WhatsApp API</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Vercel</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">GitHub</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Notion</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">Odoo</span><span class="tool-dot">◆</span>
+      <span class="tool-logo">WooCommerce</span><span class="tool-dot">◆</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── PROBLEMA ─────────────────── -->
+<section id="problema">
+  <div class="container">
+    <div class="prob-header">
+      <p class="section-eyebrow fade-up">El problema</p>
+      <h2 class="section-title fade-up">
+        Cada tarea que se repite a mano<br>es dinero que se va sin que lo notes.
+      </h2>
+      <p class="prob-hook fade-up">Y no hablamos de centavos — hablamos de horas de tu equipo, errores que se repiten y decisiones que llegan tarde porque nadie tiene los datos a tiempo.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="prob-card fade-up">
+        <span class="prob-num">01</span>
+        <span class="prob-step-label">01</span>
+        <p class="prob-title">Todo vive en silos que nadie conecta</p>
+        <p class="prob-desc">Inventarios en una hoja, ventas en otra, reportes en el correo de alguien. Nadie tiene el mismo número porque cada quien tiene <em class="italic-muted">su versión de la verdad.</em></p>
+      </div>
+      <div class="prob-card fade-up">
+        <span class="prob-num">02</span>
+        <span class="prob-step-label">02</span>
+        <p class="prob-title">Si falta una persona, para todo</p>
+        <p class="prob-desc">No hay proceso — hay una persona que sabe cómo se hace. Cuando falla, te das cuenta de que <em class="italic-muted">nunca fue un sistema, fue un individuo.</em> Y eso no escala.</p>
+      </div>
+      <div class="prob-card fade-up">
+        <span class="prob-num">03</span>
+        <span class="prob-step-label">03</span>
+        <p class="prob-title">Decides con datos de hace tres días</p>
+        <p class="prob-desc">Consolidar la información tarda tanto que cuando el reporte llega, la oportunidad ya pasó. <em class="italic-muted">Operas con intuición disfrazada de análisis.</em></p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:56px;" class="fade-up">
+      <p style="font-family:var(--font-b); font-size:15px; color:var(--muted); margin-bottom:20px;">
+        <em style="font-style:italic;">¿Te identificas con alguno de estos puntos?</em> El diagnóstico es gratuito — en 20 minutos te decimos qué está pasando y qué se puede hacer.
+      </p>
+      <a href="#" class="btn-lime" onclick="openModal(); return false;">Agenda tu diagnóstico — sin costo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── PROCESO ─────────────────── -->
+<section id="proceso">
+  <div class="container">
+    <p class="section-eyebrow fade-up" style="color:#2A7A52;">Cómo funciona</p>
+    <h2 class="section-title dark fade-up">De primera llamada a operación autónoma.</h2>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-big-num">01</div>
+        <span class="step-badge">100% Gratis</span>
+        <p class="step-title">Diagnóstico Gratuito <span class="gratis-pill">sin costo</span></p>
+        <p class="step-price">$0 · 20 min</p>
+        <p class="step-desc">Platicamos 20 minutos. Te decimos cuáles son tus 3 principales puntos de fuga — sin costo, sin compromiso, sin letra pequeña. <em style="font-style:italic; color:#4A6560;">Solo claridad.</em></p>
+      </div>
+      <div class="step-card featured fade-up">
+        <div class="step-big-num">02</div>
+        <span class="step-badge">Más popular</span>
+        <p class="step-title">Diagnóstico Estratégico</p>
+        <p class="step-price">$5,000 MXN</p>
+        <p class="step-desc">Mapeamos tus procesos completos e identificamos de 3 a 5 automatizaciones ordenadas por impacto económico — con herramientas, tiempos y costos estimados.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-big-num">03</div>
+        <span class="step-badge">Autonomía total</span>
+        <p class="step-title">Automatización con Acompañamiento</p>
+        <p class="step-price">Desde $18,000 MXN/mes</p>
+        <p class="step-desc">Implementamos junto con tu equipo durante 3 a 6 meses. Ellos aprenden haciendo. Al final, operan solos — sin depender de nosotros ni de nadie externo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── INDUSTRIAS ─────────────────── -->
+<section id="industrias">
+  <div class="container">
+    <p class="section-eyebrow fade-up" style="color:#2A7A52;">Industrias</p>
+    <h2 class="section-title dark fade-up">Industrias donde ya hemos resuelto esto.</h2>
+    <p class="section-sub dark fade-up" style="margin-bottom:0;">No llegamos a aprender — llegamos con experiencia operativa real en cada uno de estos sectores.</p>
+    <div class="industries-grid">
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🛒</div>
+        <p class="industry-name">Ecommerce &amp; Dropshipping</p>
+        <p class="industry-desc">Escaneo de guías por paquetería, control de entregas y devoluciones, asignación de surtido por operador y reportes de productividad individual — sin capturas manuales.</p>
+      </div>
+      <div class="industry-card fade-up">
+        <div class="industry-icon">📦</div>
+        <p class="industry-name">Logística &amp; Almacenamiento</p>
+        <p class="industry-desc">Sistemas de validación de surtido, trazabilidad de paquetes con responsable asignado y control de productividad por persona. Cada movimiento registrado, cada error rastreable.</p>
+      </div>
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🏪</div>
+        <p class="industry-name">Retail &amp; Franquicias</p>
+        <p class="industry-desc">Control de pedidos, costeo por receta, conciliación de caja y reportes al corporativo para múltiples puntos de venta — sin que nadie tenga que consolidar nada a mano.</p>
+      </div>
+      <div class="industry-card fade-up">
+        <div class="industry-icon">💬</div>
+        <p class="industry-name">Atención al cliente &amp; Ventas</p>
+        <p class="industry-desc">Flujos automáticos de seguimiento, calificación de prospectos y notificaciones por WhatsApp — para que tu equipo atienda, no persiga.</p>
+      </div>
+      <div class="industry-card fade-up">
+        <div class="industry-icon">📊</div>
+        <p class="industry-name">Finanzas &amp; Contabilidad operativa</p>
+        <p class="industry-desc">Reportes de flujo, conciliaciones y control de presupuesto que se generan solos — para que las decisiones lleguen a tiempo, no tres días después.</p>
+      </div>
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🌏</div>
+        <p class="industry-name">Operaciones China–México</p>
+        <p class="industry-desc">Conexión de bases de datos para trazabilidad de mercancía, control de recepciones y despachos, inventarios con escaneo, rastreo de faltantes con responsable asignado, y control de asistencias para equipos de más de 50 personas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── CASOS ─────────────────── -->
+<section id="casos">
+  <div class="container">
+    <p class="section-eyebrow fade-up">Casos de uso</p>
+    <h2 class="section-title fade-up">Procesos que ya hemos automatizado.</h2>
+    <div class="casos-grid">
+      <div class="caso-card fade-up">
+        <span class="caso-badge">Franquicias</span>
+        <p class="caso-problem">Franquicia de alimentos multi-sede con pedidos, control de recetas, costeo y conciliación de caja desconectados entre puntos de venta.</p>
+        <div class="caso-tools">
+          <span class="tool-tag">n8n</span>
+          <span class="tool-tag">Supabase</span>
+          <span class="tool-tag">WhatsApp API</span>
+        </div>
+        <p class="caso-result">−10 hrs/semana en operación manual<span>Consolidación automática entre todos los puntos de venta.</span></p>
+      </div>
+      <div class="caso-card fade-up">
+        <span class="caso-badge">Logística Ecommerce</span>
+        <p class="caso-problem">Operación sin control individual: surtido sin registro, guías capturadas a mano y sin forma de saber quién era responsable de cada paquete ni a qué paquetería iba cada uno.</p>
+        <div class="caso-tools">
+          <span class="tool-tag">Supabase</span>
+          <span class="tool-tag">Airtable</span>
+          <span class="tool-tag">n8n</span>
+        </div>
+        <p class="caso-result">Control de productividad por operador<span>Escaneo, asignación de tareas y trazabilidad completa desde surtido hasta entrega.</span></p>
+      </div>
+      <div class="caso-card fade-up">
+        <span class="caso-badge">Operación China–México</span>
+        <p class="caso-problem">Más de 50 personas sin sistema: recepciones de contenedores en papel, inventarios sin rastreo de responsable, despachos sin validación y control de asistencias manual.</p>
+        <div class="caso-tools">
+          <span class="tool-tag">Airtable</span>
+          <span class="tool-tag">Make</span>
+          <span class="tool-tag">Supabase</span>
+        </div>
+        <p class="caso-result">Control de operación para +50 personas<span>Validación de despacho, inventario con escaneo, rastreo de faltantes y asistencias integradas.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── COMPARATIVA ─────────────────── -->
+<section id="comparativa">
+  <div class="container">
+    <div class="comp-header">
+      <p class="section-eyebrow fade-up">Comparativa</p>
+      <h2 class="section-title fade-up">¿Por qué no una consultoría tradicional<br>o un desarrollador interno?</h2>
+    </div>
+    <div class="comp-table-wrap fade-up">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="text-align:left; color:var(--muted); font-weight:400; font-size:13px;"></th>
+            <th class="th-other">Consultoría tradicional</th>
+            <th class="th-other">Desarrollador interno</th>
+            <th class="th-alianix">ALIANIX</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tiempo de arranque</td>
+            <td>4–8 semanas</td>
+            <td>2–4 meses (reclutamiento)</td>
+            <td class="td-alianix"><span class="check">✓</span> Primera semana</td>
+          </tr>
+          <tr>
+            <td>Costo mensual</td>
+            <td>$50K–200K MXN</td>
+            <td>$35K–80K MXN + prestaciones</td>
+            <td class="td-alianix"><span class="check">✓</span> Desde $18K MXN</td>
+          </tr>
+          <tr>
+            <td>Tu equipo aprende a operar solo</td>
+            <td class="cross">✕</td>
+            <td>Parcialmente</td>
+            <td class="td-alianix"><span class="check">✓</span> Siempre</td>
+          </tr>
+          <tr>
+            <td>Resultados en los primeros 30 días</td>
+            <td class="cross">✕</td>
+            <td class="cross">✕</td>
+            <td class="td-alianix"><span class="check">✓</span> Garantizado</td>
+          </tr>
+          <tr>
+            <td>Comunicación en mandarín</td>
+            <td class="cross">✕</td>
+            <td class="cross">✕</td>
+            <td class="td-alianix"><span class="check">✓</span> 中文 / ES / EN</td>
+          </tr>
+          <tr>
+            <td>Enfoque en negocio, no solo tecnología</td>
+            <td>A veces</td>
+            <td class="cross">✕</td>
+            <td class="td-alianix"><span class="check">✓</span> Siempre</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td><td></td><td></td>
+            <td class="td-alianix-bot" style="padding:12px 28px; text-align:center;">
+              <a href="#" class="btn-lime" style="font-size:13px; padding:8px 18px;" onclick="openModal(); return false;">Empezar →</a>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── MANDARÍN ─────────────────── -->
+<section id="mandarin">
+  <div class="container">
+    <p class="mandarin-big fade-up">我们懂您的业务，也懂中文。</p>
+    <p class="mandarin-sub fade-up">Entendemos su negocio — y también hablamos su idioma.</p>
+    <a href="#" class="btn-ghost fade-up" onclick="openModal(); return false;">Agendar llamada en 中文 →</a>
+  </div>
+</section>
+
+<!-- ─────────────────── CTA FINAL ─────────────────── -->
+<section id="cta-final">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <h2 class="cta-title fade-up">¿Cuántas horas pierde<br>tu equipo esta semana?</h2>
+    <p class="cta-sub fade-up">El diagnóstico es gratuito. La claridad, inmediata.</p>
+    <a href="#" class="btn-lime-xl fade-up" onclick="openModal(); return false;">
+      Quiero mi diagnóstico — es gratis
+    </a>
+    <p class="cta-meta fade-up">Sin tarjeta · 20 minutos · Español y 中文 · Sin compromiso</p>
+  </div>
+</section>
+
+<!-- ─────────────────── FOOTER ─────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">ALIANIX <span>阿联智</span></p>
+        <p class="footer-tagline">Inteligencia que fluye · Aligned Intelligence</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+          <a href="#" class="social-link" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#proceso">Servicios</a></li>
+          <li><a href="#industrias">Industrias</a></li>
+          <li><a href="#comparativa">Comparativa</a></li>
+          <li><a href="#casos">Casos de uso</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:hola@alianix.com">hola@alianix.com</a></li>
+          <li><a href="#" onclick="openModal(); return false;">Diagnóstico Gratuito</a></li>
+          <li><a href="#mandarin">Llamada en 中文</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 ALIANIX · México · Inteligencia que fluye.</p>
+      <p class="footer-copy">阿联智 · Aligned Intelligence</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────────────── MODAL FORM ─────────────────── -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="form-content">
+      <p class="modal-title">Diagnóstico Gratuito</p>
+      <p class="modal-sub">100% gratis · 20 minutos · Te decimos exactamente dónde está la fuga</p>
+      <form id="diag-form" action="mailto:hola@alianix.com" method="POST" enctype="text/plain" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="f-name">Nombre completo</label>
+          <input type="text" id="f-name" name="nombre" placeholder="Tu nombre" required />
+        </div>
+        <div class="form-group">
+          <label for="f-company">Empresa</label>
+          <input type="text" id="f-company" name="empresa" placeholder="Nombre de tu empresa" required />
+        </div>
+        <div class="form-group">
+          <label for="f-sector">Sector</label>
+          <select id="f-sector" name="sector" required>
+            <option value="" disabled selected>Selecciona tu sector</option>
+            <option>Ecommerce &amp; Dropshipping</option>
+            <option>Logística &amp; Almacenamiento</option>
+            <option>Retail &amp; Franquicias</option>
+            <option>Atención al cliente &amp; Ventas</option>
+            <option>Finanzas &amp; Contabilidad operativa</option>
+            <option>Operaciones China–México</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-email">Correo electrónico</label>
+          <input type="email" id="f-email" name="email" placeholder="tu@empresa.com" required />
+        </div>
+        <div class="form-group">
+          <label for="f-wa">WhatsApp</label>
+          <input type="tel" id="f-wa" name="whatsapp" placeholder="+52 55 1234 5678" />
+        </div>
+        <button type="submit" class="form-submit">Quiero mi diagnóstico gratuito →</button>
+      </form>
+    </div>
+    <div class="form-success" id="form-success">
+      <p style="font-size:48px; margin-bottom:16px;">✓</p>
+      <h3>¡Listo! Nos vemos pronto.</h3>
+      <p>Recibirás un correo de confirmación en menos de 24 horas. Si prefieres hablar en 中文, también podemos hacerlo.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── NAVBAR SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ── HAMBURGER
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+
+  // ── INTERSECTION OBSERVER FADE-UP
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── MODAL
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── FORM SUBMIT
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = document.getElementById('diag-form');
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (!name || !email) { alert('Por favor completa los campos requeridos.'); return; }
+
+    // Show success state
+    form.style.display = 'none';
+    document.querySelector('.modal-title').style.display = 'none';
+    document.querySelector('.modal-sub').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // ── MARQUEE: duplicate for seamless CSS loop (already done in HTML)
+</script>
+</body>
+</html>
